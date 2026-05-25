@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Hex equivalents of the mockup's oklch tokens (light theme) */
+    --background: #fbf9f4;          /* oklch(0.985 0.002 90) */
+    --foreground: #1c1c1c;          /* oklch(0.145 0 0) */
+
+    --card: #ffffff;                /* oklch(1 0 0) */
+    --card-foreground: #1c1c1c;
+
+    --popover: #ffffff;
+    --popover-foreground: #1c1c1c;
+
+    --primary: #1c1c1c;
+    --primary-foreground: #fbf9f4;
+
+    --secondary: #f1efe9;           /* oklch(0.96 0.005 90) */
+    --secondary-foreground: #2e2e2e;
+
+    --muted: #f1efe9;
+    --muted-foreground: #6b6b6b;    /* oklch(0.45 0 0) */
+
+    --accent: #2f9e44;              /* oklch(0.55 0.15 145) — green */
+    --accent-foreground: #fbf9f4;
+
+    --destructive: #d0342c;         /* oklch(0.577 0.245 27) */
+    --destructive-foreground: #fbf9f4;
+
+    --border: #e6e2d8;              /* oklch(0.90 0.01 90) */
+    --input: #ebe7dc;               /* oklch(0.92 0.01 90) */
+    --ring: #6b6b6b;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--border-fallback, 0 0% 89%));
+    border-color: var(--border);
+  }
+
+  html {
+    /* Scale every rem-based font in the app. 16px base × 1.5 × 0.9 × 0.9 = 19.44px. */
+    font-size: 19.44px;
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Prevent mobile browsers from overriding dark-section input backgrounds */
+  .bg-foreground input:-webkit-autofill,
+  .bg-foreground input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #2e2e2e inset;
+    -webkit-text-fill-color: var(--background);
+    caret-color: var(--background);
+  }
+}

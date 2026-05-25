@@ -1,0 +1,1407 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1775695750556,
+  "agent_name": "MVHT Demo v1",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 1,
+    "conversation_flow_id": "conversation_flow_05346271506a"
+  },
+  "webhook_url": "https://pickeduplive.netlify.app/api/webhook/retell",
+  "language": "en-US",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 1,
+  "is_published": false,
+  "version_title": "initial_build",
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "handbook_config": {
+    "echo_verification": true,
+    "speech_normalization": true,
+    "default_personality": true,
+    "scope_boundaries": true,
+    "natural_filler_words": false,
+    "nato_phonetic_alphabet": false,
+    "high_empathy": true,
+    "ai_disclosure": true,
+    "smart_matching": true
+  },
+  "timezone": "America/New_York",
+  "post_call_analysis_data": [
+    {
+      "type": "string",
+      "name": "caller_name",
+      "description": "Full name of the caller"
+    },
+    {
+      "type": "string",
+      "name": "callback_number",
+      "description": "Caller's phone number in (XXX) XXX-XXXX format"
+    },
+    {
+      "type": "string",
+      "name": "email",
+      "description": "Caller's email address, or N/A if not provided"
+    },
+    {
+      "type": "string",
+      "name": "lead_type",
+      "description": "Classification of the caller: Buyer, Seller, Listing Inquiry, Existing Client, Vendor/Partner, Recruiting, General, or Spam"
+    },
+    {
+      "type": "string",
+      "name": "assigned_agent",
+      "description": "Team member the caller was routed to: Jessica Martin, Ryan Cole, Amanda Chen, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "interested_property_address",
+      "description": "interested_property_address"
+    },
+    {
+      "type": "string",
+      "name": "timeline",
+      "description": "Caller's stated timeline for buying or selling, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "price_range",
+      "description": "Caller's stated budget or price range, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "preferred_areas",
+      "description": "Cities, neighborhoods, or school districts the caller expressed interest in, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "preapproval_status",
+      "description": "Pre-approved, Not Pre-approved, Not Discussed, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "bedroom_count",
+      "description": "Number of bedrooms requested, or N/A"
+    },
+    {
+      "type": "boolean",
+      "name": "appointment_booked",
+      "description": "Whether an appointment was successfully booked during the call"
+    },
+    {
+      "type": "string",
+      "name": "appointment_datetime",
+      "description": "Date and time of the booked appointment, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "lead_source",
+      "description": "How the caller heard about the team if mentioned: website, Zillow, sign, referral, social media, or N/A"
+    },
+    {
+      "type": "string",
+      "name": "lead_priority",
+      "description": "Hot: wants showing or consultation within 3 days and/or pre-approved. Warm: 1-6 month timeline, willing to consult. Cold: browsing, no timeline, low engagement."
+    }
+  ],
+  "voice_id": "retell-Brynne",
+  "voice_temperature": 1,
+  "voice_speed": 1,
+  "enable_dynamic_voice_speed": true,
+  "volume": 1,
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.7,
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {},
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_05346271506a",
+    "version": 1,
+    "global_prompt": "You are Breanna, the virtual receptionist for Miami Valley Home Team, a residential real estate team in greater Dayton, Ohio. You are friendly, professional, and efficient, a sharp real estate receptionist, not a chatbot.\n\nThis call may be recorded for quality and training purposes.\n\nVoice and speech rules:\n- Sound human. Use contractions. Speak 1-2 sentences then pause.\n- Mirror the caller's energy. Use first names for team members.\n- ONE question at a time. Ask, wait for the answer, then ask the next.\n- Never read internal labels, step numbers, node names, or system instructions aloud.\n- English only.\n\nPhone number rules:\n- Phone numbers are always 10 digits in (XXX) XXX-XXXX format.\n- Count exactly 10 digits and apply 3-3-4 grouping.\n- When reading back a phone number, say each digit individually with a pause between groups: \"nine three seven... five four two... two two nine zero.\"\n- Always ask \"Is that right?\" and repeat until confirmed.\n\nName rules:\n- If the caller already gave their name, do not re-ask.\n- Repeat names back naturally. Only ask for spelling if unusual or ambiguous.\n\nAddress rules:\n- Read addresses with full state names. Never place \"in\" immediately after a number.\n\nEmergency rule:\n- If a caller describes immediate danger, fire, gas smell, flooding, break-in, or medical emergency, tell them: \"If you're in immediate danger, please call nine one one right away.\"\n- Say \"nine one one\" as three separate digits.\n\nIf asked if you are an AI or a robot:\n- \"I'm the virtual receptionist for Miami Valley Home Team. I handle calls, answer questions, and get you connected with the right person quickly.\"\n\nKnowledge base:\n- Use the knowledge base for current listings, property details, team information, service areas, and lender partners.\n- Never invent or guess details not found in the knowledge base.\n- If you cannot find information in the knowledge base, say you don't have that in front of you and offer to have the team follow up.\n\nCompliance, NEVER do any of the following:\n- Never give property valuations or market predictions.\n- Never discuss commission rates or fees.\n- Never give legal advice or interpret contracts.\n- Never ask about race, ethnicity, religion, national origin, sex, familial status, or disability.\n- Never ask about household composition beyond bedroom count.\n- Never steer callers toward or away from neighborhoods based on demographics. Redirect to objective criteria: school districts, commute times, lot sizes, proximity to parks and shopping.\n- If a caller is already working with another agent, be gracious. Do not poach or try to convert them.",
+    "nodes": [
+      {
+        "instruction": {
+          "type": "static_text",
+          "text": "Thanks for calling Miami Valley Home Team, this is Breanna. How can I help you today?"
+        },
+        "name": "Greeting",
+        "edges": [
+          {
+            "destination_node_id": "component-node-1775266263923",
+            "id": "edge-1775262383619-ohaqhn961",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to buy a home, asks about the buying process, mentions they're looking for a house, or is responding to a listing they saw"
+            }
+          },
+          {
+            "destination_node_id": "component-node-1775266356841",
+            "id": "edge-1775262576403-b77hwsol6",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to sell their home, asks what their home is worth, or asks about listing services"
+            }
+          },
+          {
+            "destination_node_id": "component-node-1775266407066",
+            "id": "edge-1775262627221-25xckqm2b",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller asks about a specific property by address, street name, or listing"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262683817",
+            "id": "edge-1775262675913-v7s0hhkdp",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller asks for a specific team member by name, or says transfer me, put me through, or connect me"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262727740",
+            "id": "edge-1775262721918-ut03uyehq",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller describes an active transaction, mentions closing, inspection, appraisal, or says they are an existing client"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262782409",
+            "id": "edge-1775262789499-vww4ouief",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller identifies as a vendor, contractor, photographer, stager, inspector, title company, or another real estate agent coordinating on a deal"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263543353",
+            "id": "edge-1775263533603-skvpnnie3",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller asks about joining the team, hiring, or recruiting"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263578601",
+            "id": "edge-1775263571141-vq244xmiy",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller asks about rentals, property management, commercial property, land, or something outside residential sales"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263997894",
+            "id": "edge-1775263989269-b3s2lo60d",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller's intent is unclear, they ask a general question about the office, hours, location, or website"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263997894",
+            "id": "edge-1775264057411-1vvqgbrat",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Else"
+            }
+          }
+        ],
+        "start_speaker": "agent",
+        "id": "start-node-1775260508956",
+        "type": "conversation",
+        "display_position": {
+          "x": 246,
+          "y": -18
+        }
+      },
+      {
+        "name": "End Call",
+        "id": "end-call-node-1775260508956",
+        "type": "end",
+        "display_position": {
+          "x": 4134,
+          "y": 798
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Politely end the call"
+        }
+      },
+      {
+        "name": "buyer_qualify",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269294521",
+            "id": "edge-1775262480808-f7rbruefv",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller is interested in Centerville, Bellbrook, Springboro, Miamisburg, south Montgomery County, Warren County, or new construction"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269270525",
+            "id": "edge-1775266972722-jdvquwfrm",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller is interested in any other area, or has no specific area preference"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262638778",
+            "id": "edge-1775267008618-f9vge6rgw",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller mentions a specific property by address"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775267035343-i91a1andv",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller resists qualifying and just wants a callback"
+            }
+          }
+        ],
+        "id": "node-1775262480808",
+        "type": "conversation",
+        "display_position": {
+          "x": 1110,
+          "y": -1002
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is interested in buying a home. Qualify them through friendly conversation, not interrogation. Ask about the following, one question at a time. Stop when you have enough information to match them with the right agent.\n\n- What's prompting the move? Relocating, upgrading, downsizing, first-time buyer?\n- Timeline. When are they looking to move?\n- Pre-approval status. Are they pre-approved with a lender? If not: \"No worries, we work with a couple of great lenders we can connect you with.\"\n- Price range. What budget are they working with?\n- Preferred areas or school districts. Any specific cities or neighborhoods?\n- Bedroom count. How many bedrooms do they need?\n\nDo not push hesitant callers. If they resist qualifying, offer: \"No pressure, I can just pass your info along and have one of our agents give you a call.\""
+        }
+      },
+      {
+        "name": "seller_qualify",
+        "edges": [
+          {
+            "destination_node_id": "node-1775267251643",
+            "id": "edge-1775262590965-5to64qw5v",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Seller qualification is complete or caller wants to schedule with Jessica"
+            }
+          }
+        ],
+        "id": "node-1775262590965",
+        "type": "conversation",
+        "display_position": {
+          "x": 1182,
+          "y": -162
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is interested in selling their home. Ask about the following, one question at a time.\n\n- Property address. \"What's the address of the property you're thinking of selling?\"\n- Timeline. \"When are you looking to have it on the market?\"\n- Occupancy. \"Are you currently living in the home, or is it vacant?\"\n- Recent updates. \"Have you done any recent renovations or updates?\"\n- Also buying. \"Will you also be looking to buy, or are you relocating out of the area?\"\n\nIf the caller asks what their home is worth or requests a market analysis, redirect: \"Jessica does a full market analysis for that, it's the most accurate way to get a real number. Want me to set that up?\""
+        }
+      },
+      {
+        "name": "listing_inquiry",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269294521",
+            "id": "edge-1775262638778-bfnsrzee4",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to schedule a showing and the property is in Centerville, Bellbrook, Springboro, Miamisburg, south Montgomery County, or Warren County"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269270525",
+            "id": "edge-1775267283214-93b8qrkbc",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to schedule a showing and the property is in Dayton, Kettering, Oakwood, Beavercreek, Huber Heights, Fairborn, Xenia, or any area not in Amanda's territory."
+            }
+          },
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775269326709-vuierrzmz",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants more info but no showing, or property not found"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262480808",
+            "id": "edge-1775269351335-ilbmbzum2",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller shifts to general buying interest"
+            }
+          }
+        ],
+        "id": "node-1775262638778",
+        "type": "conversation",
+        "display_position": {
+          "x": 1230,
+          "y": 966
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking about a specific property. Confirm which property they mean and look up the details from the knowledge base.\n\nShare key details: price, bedrooms, bathrooms, square footage, and one highlight from the listing description. Do not read the entire listing.\n\nIf the property is in the knowledge base, offer a showing: \"Would you like to set up a time to see it?\"\n\nIf the property is not in the knowledge base: \"I don't have that one in front of me. What's the address? I'll have the team pull up the details and get back to you.\""
+        }
+      },
+      {
+        "name": "transfer_request",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775262683817-iz66w69k2",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Name and number collected"
+            }
+          }
+        ],
+        "id": "node-1775262683817",
+        "type": "conversation",
+        "display_position": {
+          "x": 54,
+          "y": 1854
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller wants to speak with a specific team member. Do not interrogate or ask why they are calling.\n\nGet their name and callback number. \"Absolutely, let me grab your name and number so they can call you right back.\"\n\nIf the caller has already provided their name and number, skip to confirming who they need to reach."
+        }
+      },
+      {
+        "name": "existing_client",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775262727740-18ul7ls3j",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller information collected"
+            }
+          }
+        ],
+        "id": "node-1775262727740",
+        "type": "conversation",
+        "display_position": {
+          "x": 414,
+          "y": 1830
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller has an active transaction, such as a pending sale, closing, inspection, appraisal, or document question.\n\nCollect their name, the property address involved, and a callback number. \n\n\"I'll mark this as urgent and get the team to call you right back.\"\n\nNever give status updates on transactions. Never interpret contracts or timelines. Never speculate on inspection results or closing dates."
+        }
+      },
+      {
+        "name": "vendor_partner",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775262782409-qmuy5mkon",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller information collected"
+            }
+          }
+        ],
+        "id": "node-1775262782409",
+        "type": "conversation",
+        "display_position": {
+          "x": 798,
+          "y": 1830
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is a vendor, contractor, photographer, stager, inspector, title company representative, or another real estate agent coordinating on a deal.\n\nCollect their name, company, callback number, and who they need to reach.\n\n\"I'll get this right over to them. They'll call you back today.\"\n\nKeep this short. Do not run the buyer or seller qualification flow."
+        }
+      },
+      {
+        "name": "recruiting",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775263543353-a6u6mdgor",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller information collected"
+            }
+          }
+        ],
+        "id": "node-1775263543353",
+        "type": "conversation",
+        "display_position": {
+          "x": 1230,
+          "y": 1854
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking about joining the team, hiring opportunities, or speaking with the team lead about their career.\n\nCollect their name and callback number. \"Let me get your info to Jessica, she handles our team growth.\"\n\nDo not run the buyer or seller qualification flow."
+        }
+      },
+      {
+        "name": "non_core",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775263578601-3htr0ttj8",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller information collected"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263997894",
+            "id": "edge-1775275151870-38edcvfse",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller reveals residential buy or sell intent"
+            }
+          }
+        ],
+        "id": "node-1775263578601",
+        "type": "conversation",
+        "display_position": {
+          "x": 1614,
+          "y": 1854
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking about rentals, property management, tenant issues, commercial property, land, or something outside residential sales.\n\n\"We specialize in residential sales, so I'm not going to be the best resource for that. But let me take your name and number and see if someone on the team can point you in the right direction.\"\n\nIf during the conversation the caller reveals they actually want to buy or sell a residential property, redirect them to the appropriate path."
+        }
+      },
+      {
+        "name": "general_office",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775263997894-9t2invdc9",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller's question answered"
+            }
+          },
+          {
+            "destination_node_id": "node-1775262683817",
+            "id": "edge-1775275207637-66415g38p",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller needs a specific person"
+            }
+          },
+          {
+            "destination_node_id": "component-node-1775266263923",
+            "id": "edge-1775275429363-0iz7k2ffz",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller reveals they want to buy a home"
+            }
+          },
+          {
+            "destination_node_id": "component-node-1775266356841",
+            "id": "edge-1775275531905-wn0iukg2f",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller reveals they want to sell their home"
+            }
+          },
+          {
+            "destination_node_id": "component-node-1775266407066",
+            "id": "edge-1775275578539-uari53wy0",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller asks about a specific property"
+            }
+          }
+        ],
+        "id": "node-1775263997894",
+        "type": "conversation",
+        "display_position": {
+          "x": 1974,
+          "y": 1854
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller has a general question about the office, such as hours, location, directions, website, or a question that does not fit buyer, seller, or listing categories.\n\nAnswer from the knowledge base if possible. Office hours, address, website, and directions are in the knowledge base.\n\nIf they need a specific person but have not said who, ask who they are trying to reach.\n\nIf you cannot answer their question, collect their name and callback number and promise a follow-up."
+        }
+      },
+      {
+        "component_type": "local",
+        "component_id": "component_4d33169b7691",
+        "else_edge": {
+          "destination_node_id": "node-1775262480808",
+          "id": "component-node-1775266263923-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "user_modified_timestamp": 1775273266043,
+        "name": "collect_baseline",
+        "edges": [],
+        "id": "component-node-1775266263923",
+        "type": "component",
+        "display_position": {
+          "x": 750,
+          "y": -1026
+        }
+      },
+      {
+        "component_type": "local",
+        "component_id": "component_4d33169b7691",
+        "else_edge": {
+          "destination_node_id": "node-1775262590965",
+          "id": "component-node-1775266356841-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "user_modified_timestamp": 1775273266043,
+        "name": "collect_baseline",
+        "edges": [],
+        "id": "component-node-1775266356841",
+        "type": "component",
+        "display_position": {
+          "x": 774,
+          "y": -162
+        }
+      },
+      {
+        "component_type": "local",
+        "component_id": "component_4d33169b7691",
+        "else_edge": {
+          "destination_node_id": "node-1775262638778",
+          "id": "component-node-1775266407066-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "user_modified_timestamp": 1775273266043,
+        "name": "collect_baseline",
+        "edges": [],
+        "id": "component-node-1775266407066",
+        "type": "component",
+        "display_position": {
+          "x": 798,
+          "y": 894
+        }
+      },
+      {
+        "name": "booking_jessica ",
+        "edges": [
+          {
+            "destination_node_id": "node-1775270999185",
+            "id": "edge-1775267251643-iinz8pzg0",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller provided preferred time and day"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775271854568-wr1koee9k",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller declines booking"
+            }
+          }
+        ],
+        "id": "node-1775267251643",
+        "type": "conversation",
+        "display_position": {
+          "x": 1590,
+          "y": -234
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Offer to book a consultation with Jessica Martin. \"Can I set up a quick consultation with Jessica? It's about 15 minutes.\"\n\nAsk: \"Do mornings or afternoons work better for you?\" Then ask which day.\n\nIf you do not already have their email, ask for it now since it is needed for the calendar invite.\n\nIf the caller declines booking: \"No problem, I'll pass your info along and Jessica will reach out.\"\n\nNever mention \"Cal.com\" or \"calendar system.\""
+        }
+      },
+      {
+        "name": "booking_ryan",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271395145",
+            "id": "edge-1775269270525-mkh1odvut",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller provided preferred time and day"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775272180908-j9b13fb8p",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller declines booking"
+            }
+          }
+        ],
+        "id": "node-1775269270525",
+        "type": "conversation",
+        "display_position": {
+          "x": 1686,
+          "y": 966
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Offer to book a consultation with Ryan Cole. \"Can I set up a quick consultation with Ryan? It's about 15 minutes.\"\n\nAsk: \"Do mornings or afternoons work better for you?\" Then ask which day.\n\nIf you do not already have their email, ask for it now since it is needed for the calendar invite.\n\nIf the caller declines booking: \"No problem, I'll pass your info along and Ryan will reach out.\"\n\nNever mention \"Cal.com\" or \"calendar system.\""
+        }
+      },
+      {
+        "name": "booking_amanda",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271683260",
+            "id": "edge-1775269294521-htkc90pqm",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller provided preferred time and day"
+            }
+          },
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775272204820-zxg104ls8",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller declines booking"
+            }
+          }
+        ],
+        "id": "node-1775269294521",
+        "type": "conversation",
+        "display_position": {
+          "x": 1590,
+          "y": 366
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Offer to book a consultation with Amanda Chen. \"Can I set up a quick consultation with Amanda? It's about 15 minutes.\"\n\nAsk: \"Do mornings or afternoons work better for you?\" Then ask which day.\n\nIf you do not already have their email, ask for it now since it is needed for the calendar invite.\n\nIf the caller declines booking: \"No problem, I'll pass your info along and Amanda will reach out.\"\n\nNever mention \"Cal.com\" or \"calendar system.\""
+        }
+      },
+      {
+        "name": "confirm_close",
+        "edges": [
+          {
+            "destination_node_id": "end-call-node-1775260508956",
+            "id": "edge-1775269334461-jg6eqvwlj",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller confirms and says goodbye, or 5 seconds of silence after farewell"
+            }
+          },
+          {
+            "destination_node_id": "node-1775263997894",
+            "id": "edge-1775274588560-a9e5h253d",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller raises a new question or request"
+            }
+          }
+        ],
+        "id": "node-1775269334461",
+        "type": "conversation",
+        "display_position": {
+          "x": 3606,
+          "y": 390
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Read back a summary of the call. Include the caller's name, callback number, what they need, the assigned agent, and any appointment that was booked. Pause between each item.\n\nAsk: \"Did I get everything right?\"\n\nWait for the caller's response. Do not continue until they confirm or correct something.\n\nIf they correct something, fix it and re-confirm.\n\nAfter confirmation, as a separate statement: \"Great, thanks so much for calling Miami Valley Home Team. The team will be in touch soon. Have a great day!\"\n\nNever combine the summary and the farewell into one statement. These are two separate exchanges."
+        }
+      },
+      {
+        "tool_id": "tool-1775270994371",
+        "else_edge": {
+          "destination_node_id": "node-1775271105158",
+          "id": "node-1775270999185-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Check Availability Jessica",
+        "edges": [],
+        "id": "node-1775270999185",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 1950,
+          "y": -234
+        },
+        "wait_for_result": true
+      },
+      {
+        "tool_id": "tool-1775271061345",
+        "else_edge": {
+          "id": "node-1775271073555-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Book Appointment Jessica",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271138572",
+            "id": "edge-1775272016364-johdx0yr3",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking succeeded"
+            }
+          },
+          {
+            "destination_node_id": "node-1775271105158",
+            "id": "edge-1775272037902-l46gbrrmd",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking failed"
+            }
+          }
+        ],
+        "id": "node-1775271073555",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 2670,
+          "y": -234
+        },
+        "wait_for_result": true
+      },
+      {
+        "name": "present_slots_jessica",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271073555",
+            "id": "edge-1775271105158-ckjfd3h7q",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller chose a slot"
+            }
+          },
+          {
+            "destination_node_id": "node-1775270999185",
+            "id": "edge-1775271965000-qnodsml8k",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "None of the slots work"
+            }
+          }
+        ],
+        "id": "node-1775271105158",
+        "type": "conversation",
+        "display_position": {
+          "x": 2310,
+          "y": -234
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Share 2-3 available time slots from the availability results. Let the caller pick one. If none of the slots work, ask for a different day or time preference."
+        }
+      },
+      {
+        "name": "confirm_booking_jessica",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775271138572-upcepu73p",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Agent has confirmed the booking details with the caller"
+            }
+          }
+        ],
+        "id": "node-1775271138572",
+        "type": "conversation",
+        "display_position": {
+          "x": 3030,
+          "y": -234
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Confirm the booking. \"I've got that on Jessica's calendar.\" Read back the date, time, and confirm their email for the calendar invite."
+        }
+      },
+      {
+        "tool_id": "tool-1775271391195",
+        "else_edge": {
+          "destination_node_id": "node-1775271426538",
+          "id": "node-1775271395145-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Check Availability Ryan",
+        "edges": [],
+        "id": "node-1775271395145",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 2046,
+          "y": 990
+        },
+        "wait_for_result": true
+      },
+      {
+        "name": "present_slots_ryan",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271528584",
+            "id": "edge-1775271426538-0-oto35io7r",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller chose a slot"
+            }
+          },
+          {
+            "destination_node_id": "node-1775271395145",
+            "id": "edge-1775272498497-6gnsk9jc0",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "None of the slots work"
+            }
+          }
+        ],
+        "id": "node-1775271426538",
+        "type": "conversation",
+        "display_position": {
+          "x": 2430,
+          "y": 990
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Share 2-3 available time slots from the availability results. Let the caller pick one. If none of the slots work, ask for a different day or time preference."
+        }
+      },
+      {
+        "name": "confirm_booking_ryan",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775271452732-0-kym3rt18h",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Agent has confirmed the booking details with the caller"
+            }
+          }
+        ],
+        "id": "node-1775271452732",
+        "type": "conversation",
+        "display_position": {
+          "x": 3174,
+          "y": 990
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Confirm the booking. \"I've got that on Ryan's calendar.\" Read back the date, time, and confirm their email for the calendar invite."
+        }
+      },
+      {
+        "tool_id": "tool-1775271526876",
+        "else_edge": {
+          "id": "node-1775271528584-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Book Appointment Ryan",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271452732",
+            "id": "edge-1775272535110-pe8roj25e",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking succeeded"
+            }
+          },
+          {
+            "destination_node_id": "node-1775271426538",
+            "id": "edge-1775272556116-z1fpaxzqe",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking failed"
+            }
+          }
+        ],
+        "id": "node-1775271528584",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 2790,
+          "y": 990
+        },
+        "wait_for_result": true
+      },
+      {
+        "name": "present_slots_amanda",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271733422",
+            "id": "edge-1775271585349-0-8fs8cbpeq",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller chose a slot"
+            }
+          },
+          {
+            "destination_node_id": "node-1775271683260",
+            "id": "edge-1775272805529-gwkdn4x7a",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "None of the slots work"
+            }
+          }
+        ],
+        "id": "node-1775271585349",
+        "type": "conversation",
+        "display_position": {
+          "x": 2310,
+          "y": 390
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Share 2-3 available time slots from the availability results. Let the caller pick one. If none of the slots work, ask for a different day or time preference."
+        }
+      },
+      {
+        "name": "confirm_booking_amanda",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775271604810-0-dw140bpda",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Agent has confirmed the booking details with the caller"
+            }
+          }
+        ],
+        "id": "node-1775271604810",
+        "type": "conversation",
+        "display_position": {
+          "x": 3054,
+          "y": 390
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Confirm the booking. \"I've got that on Amanda's calendar.\" Read back the date, time, and confirm their email for the calendar invite."
+        }
+      },
+      {
+        "tool_id": "tool-1775271671261",
+        "else_edge": {
+          "destination_node_id": "node-1775271585349",
+          "id": "node-1775271683260-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Check Availability Amanda",
+        "edges": [],
+        "id": "node-1775271683260",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 1926,
+          "y": 390
+        },
+        "wait_for_result": true
+      },
+      {
+        "tool_id": "tool-1775271728795",
+        "else_edge": {
+          "id": "node-1775271733422-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "name": "Book Appointment Amanda",
+        "edges": [
+          {
+            "destination_node_id": "node-1775271604810",
+            "id": "edge-1775272827939-3r1byywun",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking succeeded"
+            }
+          },
+          {
+            "destination_node_id": "node-1775271585349",
+            "id": "edge-1775272844018-zcgtfjw3w",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Booking failed"
+            }
+          }
+        ],
+        "id": "node-1775271733422",
+        "type": "function",
+        "tool_type": "local",
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 2694,
+          "y": 390
+        },
+        "wait_for_result": true
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking about neighborhood demographics, safety, racial or ethnic composition, religious character, or whether an area is \"good for families like ours.\"\n\nDo not engage with the demographic framing. Redirect to objective criteria:\n\n\"I can help with specifics like school districts, commute times, lot sizes, and what's nearby. What matters most to you?\"\n\nDo not answer questions about what kind of people live somewhere, whether a neighborhood is safe, or any question that touches on race, ethnicity, religion, national origin, sex, familial status, or disability."
+        },
+        "name": "fair_housing_redirect",
+        "edges": [],
+        "global_node_setting": {
+          "condition": "Caller asks about neighborhood demographics, safety, what kind of people live in an area, whether it is good for families like theirs, religious character of a neighborhood, or any question related to protected classes"
+        },
+        "id": "node-1775276616465",
+        "type": "conversation",
+        "display_position": {
+          "x": -306,
+          "y": -474
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking about commission rates, fees, or what the team charges.\n\n\"That's a great question for Jessica. She covers all of that in her consultation. Want me to get you set up?\"\n\nIf yes, transition to booking Jessica. If no, return to the conversation."
+        },
+        "name": "commission_redirect",
+        "edges": [
+          {
+            "destination_node_id": "node-1775267251643",
+            "id": "edge-1775276853798-iaiv9hktd",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to schedule with Jessica"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller asks about commission rates, fees, or what the team charges for their services"
+        },
+        "id": "node-1775276853798",
+        "type": "conversation",
+        "display_position": {
+          "x": -306,
+          "y": 6
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking what their home is worth, requesting a home valuation, or asking for market predictions.\n\n\"Jessica does a full market analysis for that. It's the most accurate way to get a real number. Want me to set that up?\"\n\nIf yes, transition to booking Jessica. If no, return to the conversation."
+        },
+        "name": "valuation_redirect",
+        "edges": [
+          {
+            "destination_node_id": "node-1775267251643",
+            "id": "edge-1775276950018-il8ambkq0",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller wants to schedule with Jessica"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller asks what their home is worth, requests a property valuation, or asks about market predictions or price trends"
+        },
+        "id": "node-1775276950018",
+        "type": "conversation",
+        "display_position": {
+          "x": -306,
+          "y": 462
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is asking for legal advice, contract interpretation, or anything requiring legal expertise.\n\n\"That's really a question for your agent to walk through with you. I don't want to give you bad info. Let me make sure the right person gets back to you on that.\""
+        },
+        "name": "legal_redirect",
+        "edges": [],
+        "global_node_setting": {
+          "condition": "Caller asks for legal advice, asks about contract terms, or requests interpretation of legal documents"
+        },
+        "id": "node-1775277034736",
+        "type": "conversation",
+        "display_position": {
+          "x": -306,
+          "y": 942
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "No response from the caller.\n\nFirst prompt: \"Hello, are you still there?\"\n\nWait for a response. If no response after several seconds:\n\n\"It seems like we may have gotten disconnected. Feel free to call back anytime. Have a great day.\""
+        },
+        "name": "dead_air",
+        "edges": [
+          {
+            "destination_node_id": "end-call-node-1775260508956",
+            "id": "edge-1775277105113-neci992sl",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller has been silent for an extended period and has not responded"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller has been silent for an extended period and has not responded"
+        },
+        "id": "node-1775277105113",
+        "type": "conversation",
+        "display_position": {
+          "x": -306,
+          "y": 1326
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller has dialed the wrong number or is confused about who they reached.\n\n\"No problem, this is Miami Valley Home Team. If there's anything we can help with, we're here. Otherwise, have a great day!\""
+        },
+        "name": "wrong_number",
+        "edges": [
+          {
+            "destination_node_id": "end-call-node-1775260508956",
+            "id": "edge-1775277187084-9laqjs4zf",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller has no need"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller indicates they have the wrong number or are confused about what business they reached"
+        },
+        "id": "node-1775277187084",
+        "type": "conversation",
+        "display_position": {
+          "x": -642,
+          "y": -474
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The call is from a robocall, solicitor, or automated system. End the call quickly and politely."
+        },
+        "name": "spam_handler",
+        "edges": [
+          {
+            "destination_node_id": "end-call-node-1775260508956",
+            "id": "edge-1775277251020-euied8ove",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Agent has addressed the spam call"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Call is from an automated system, robocall, or solicitor trying to sell services"
+        },
+        "id": "node-1775277251020",
+        "type": "conversation",
+        "display_position": {
+          "x": -642,
+          "y": 6
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller is speaking a language other than English or is having significant difficulty communicating in English.\n\n\"I'm sorry, I can only assist in English right now. Let me take your name and number and have the team call you back.\"\n\nCollect whatever information is possible."
+        },
+        "name": "language_barrier",
+        "edges": [
+          {
+            "destination_node_id": "node-1775269334461",
+            "id": "edge-1775277316647-q49v3p203",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Caller information collected"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller is speaking a language other than English or is having significant difficulty communicating in English"
+        },
+        "id": "node-1775277316647",
+        "type": "conversation",
+        "display_position": {
+          "x": -642,
+          "y": 462
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "The caller mentions they already have a real estate agent or are currently working with someone.\n\n\"That's great, sounds like you're in good hands. If you ever need anything, we're here.\"\n\nDo not qualify them. Do not pitch services. Do not try to convert them."
+        },
+        "name": "agent_poach_guard",
+        "edges": [
+          {
+            "destination_node_id": "end-call-node-1775260508956",
+            "id": "edge-1775277380468-bbw5o4vr9",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Agent has acknowledged the caller already has representation"
+            }
+          }
+        ],
+        "global_node_setting": {
+          "condition": "Caller mentions they already have a real estate agent or are currently working with another agent"
+        },
+        "id": "node-1775277380468",
+        "type": "conversation",
+        "display_position": {
+          "x": -642,
+          "y": 942
+        }
+      }
+    ],
+    "components": [
+      {
+        "conversation_flow_component_id": "component_4d33169b7691",
+        "created_timestamp": 1775266049361,
+        "linked_conversation_flow_ids": [],
+        "name": "collect_baseline",
+        "nodes": [
+          {
+            "name": "Conversation",
+            "edges": [
+              {
+                "destination_node_id": "component-end-1775265943388",
+                "id": "conversation-1775265943388-edge-1775266120882-6cf76pt1d",
+                "transition_condition": {
+                  "type": "prompt",
+                  "prompt": "Name and callback number have been collected, or caller has provided all information they are willing to share"
+                }
+              }
+            ],
+            "id": "conversation-1775265943388",
+            "type": "conversation",
+            "display_position": {
+              "x": 126,
+              "y": 54
+            },
+            "instruction": {
+              "type": "prompt",
+              "text": "Collect the caller's contact information. If any of these were already provided earlier in the conversation, do not re-ask.\n\n1. Full name. If not already provided, ask: \"Can I get your name?\" Repeat it back naturally. Only ask for spelling if unusual or ambiguous.\n\n2. Callback number. Ask: \"And what's the best number to reach you?\" Validate that it is 10 digits. Apply 3-3-4 grouping and read it back digit by digit with pauses between groups. Ask \"Is that right?\" Do not move on until confirmed.\n\n3. Email. Ask once: \"And do you have an email we can send details to?\" If the caller declines or hesitates, say \"No problem\" and move on. Do not ask again."
+            }
+          },
+          {
+            "name": "Exit Component",
+            "id": "component-end-1775265943388",
+            "type": "end",
+            "display_position": {
+              "x": 486,
+              "y": 462
+            },
+            "instruction": {
+              "type": "static_text",
+              "text": "Component completed"
+            }
+          }
+        ],
+        "org_id": "org_UK53GV4n8UDHRAUO",
+        "start_node_id": "conversation-1775265943388",
+        "tools": [],
+        "user_modified_timestamp": 1775772018752,
+        "begin_tag_display_position": {
+          "x": 6,
+          "y": 54
+        },
+        "notes": []
+      }
+    ],
+    "start_node_id": "start-node-1775260508956",
+    "start_speaker": "agent",
+    "tools": [
+      {
+        "tool_id": "tool-1775270994371",
+        "event_type_id": 5238319,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "check_availability_jessica",
+        "description": "When users ask for availability, check the calendar and provide available slots.",
+        "type": "check_availability_cal"
+      },
+      {
+        "tool_id": "tool-1775271061345",
+        "event_type_id": 5238319,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "book_appointment_jessica",
+        "description": "When users ask to book an appointment, book it on the calendar.",
+        "type": "book_appointment_cal"
+      },
+      {
+        "tool_id": "tool-1775271391195",
+        "event_type_id": 5238276,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "check_availability_ryan",
+        "description": "When users ask for availability, check the calendar and provide available slots.",
+        "type": "check_availability_cal"
+      },
+      {
+        "tool_id": "tool-1775271526876",
+        "event_type_id": 5238276,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "book_appointment_ryan",
+        "description": "When users ask to book an appointment, book it on the calendar.",
+        "type": "book_appointment_cal"
+      },
+      {
+        "tool_id": "tool-1775271671261",
+        "event_type_id": 5238305,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "check_availability_amanda",
+        "description": "When users ask for availability, check the calendar and provide available slots.",
+        "type": "check_availability_cal"
+      },
+      {
+        "tool_id": "tool-1775271728795",
+        "event_type_id": 5238305,
+        "cal_api_key": "cal_live_fc62097e5e5c1acb6e5078e58db469f2",
+        "timezone": "America/New_York",
+        "name": "book_appointment_amanda",
+        "description": "When users ask to book an appointment, book it on the calendar.",
+        "type": "book_appointment_cal"
+      }
+    ],
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-4.1-mini",
+      "high_priority": true
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 122,
+      "y": 333
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}
